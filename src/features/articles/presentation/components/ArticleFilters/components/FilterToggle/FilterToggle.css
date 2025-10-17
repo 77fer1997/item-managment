@@ -1,0 +1,22 @@
+.filters-toggle {
+  background: #007bff;
+  color: white;
+  border: 1px solid #007bff;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.filters-toggle:hover {
+  background: #0056b3;
+  border-color: #0056b3;
+}
+
+.filters-toggle:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}

@@ -1,0 +1,79 @@
+.star-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.star-rating.small {
+  font-size: 0.875rem;
+}
+
+.star-rating.medium {
+  font-size: 1rem;
+}
+
+.star-rating.large {
+  font-size: 1.5rem;
+}
+
+.star {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  color: #ddd;
+  transition: color 0.2s ease;
+  line-height: 1;
+  min-width: 1.5em;
+  min-height: 1.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.star.filled {
+  color: #ffc107;
+}
+
+.star-rating.interactive .star:hover {
+  color: #ffc107;
+  background-color: rgba(255, 193, 7, 0.1);
+}
+
+.star-rating.interactive .star:active {
+  transform: scale(0.95);
+}
+
+.star-rating.readonly .star {
+  cursor: default;
+  padding: 0;
+}
+
+.star:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.star-rating.user-rated .star:disabled {
+  opacity: 1;
+}
+
+.star.user-rating {
+  color: #28a745 !important;
+  background-color: rgba(40, 167, 69, 0.1);
+}
+
+.rating-value {
+  margin-left: 0.5rem;
+  font-size: 0.875em;
+  color: #666;
+  font-weight: 500;
+}
+
+.user-rating-text {
+  margin-left: 0.5rem;
+  font-size: 0.875em;
+  color: #28a745;
+  font-weight: 600;
+}

@@ -1,0 +1,53 @@
+{
+  "articles": [
+    {
+      "id": "1",
+      "title": "Introduction to React Hooks",
+      "content": "React Hooks are a powerful feature that allows you to use state and other React features without writing a class component. They were introduced in React 16.8 and have revolutionized how we write React applications.",
+      "category": "technology",
+      "subcategory": "web-dev",
+      "author": "John Doe",
+      "createdAt": "2024-01-15T10:00:00Z",
+      "updatedAt": "2024-01-15T10:00:00Z",
+      "rating": 4.5,
+      "ratingCount": 12,
+      "isFavorite": false,
+      "tags": ["react", "hooks", "javascript"]
+    },
+    {
+      "id": "2",
+      "title": "Machine Learning Basics",
+      "content": "Machine learning is a subset of artificial intelligence that focuses on algorithms that can learn from data. This comprehensive guide covers the fundamentals of ML and how to get started.",
+      "category": "technology",
+      "subcategory": "ai-ml",
+      "author": "Jane Smith",
+      "createdAt": "2024-01-14T15:30:00Z",
+      "updatedAt": "2024-01-14T15:30:00Z",
+      "rating": 4.8,
+      "ratingCount": 25,
+      "isFavorite": true,
+      "tags": ["machine-learning", "ai", "python"]
+    },
+    {
+      "id": "3",
+      "title": "The Future of Space Exploration",
+      "content": "Space exploration has come a long way since the first moon landing. Today, we are looking at Mars missions, private space companies, and the possibility of interstellar travel.",
+      "category": "science",
+      "author": "Dr. Michael Johnson",
+      "createdAt": "2024-01-13T09:15:00Z",
+      "updatedAt": "2024-01-13T09:15:00Z",
+      "rating": 4.2,
+      "ratingCount": 8,
+      "isFavorite": false,
+      "tags": ["space", "exploration", "mars"]
+    }
+  ],
+  "newArticle": {
+    "title": "Test Article for E2E",
+    "content": "This is a test article created during end-to-end testing. It contains enough content to pass validation and demonstrates the article creation flow.",
+    "category": "technology",
+    "subcategory": "web-dev",
+    "author": "Cypress Test",
+    "tags": ["testing", "cypress", "e2e", "automation"]
+  }
+}
