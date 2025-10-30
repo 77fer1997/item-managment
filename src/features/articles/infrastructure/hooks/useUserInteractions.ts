@@ -3,7 +3,7 @@ import { useAppDispatch, useAppSelector } from '../../../../shared/infrastructur
 import { rateArticle as rateArticleAction, toggleFavorite as toggleFavoriteAction } from '../../../../shared/infrastructure/store/slices/userInteractionsSlice';
 import { addNotification } from '../../../../shared/infrastructure/store/slices/uiSlice';
 import { MockArticleRepository } from '../api/MockArticleRepository';
-import { QUERY_KEYS } from './useArticles';
+import { ARTICLE_QUERY_KEYS } from './queries/useArticleQueries';
 
 const articleRepository = MockArticleRepository.getInstance();
 
@@ -34,8 +34,8 @@ export const useRateArticleWithPersistence = () => {
             return updatedArticle;
         },
         onSuccess: (updatedArticle) => {
-            queryClient.invalidateQueries({ queryKey: QUERY_KEYS.articles });
-            queryClient.setQueryData(QUERY_KEYS.article(updatedArticle.id), updatedArticle);
+            queryClient.invalidateQueries({ queryKey: ARTICLE_QUERY_KEYS.articles });
+            queryClient.setQueryData(ARTICLE_QUERY_KEYS.article(updatedArticle.id), updatedArticle);
             dispatch(addNotification({
                 type: 'success',
                 message: 'Thank you for rating this article!',
@@ -65,8 +65,8 @@ export const useToggleFavoriteWithPersistence = () => {
             return updatedArticle;
         },
         onSuccess: (updatedArticle) => {
-            queryClient.invalidateQueries({ queryKey: QUERY_KEYS.articles });
-            queryClient.setQueryData(QUERY_KEYS.article(updatedArticle.id), updatedArticle);
+            queryClient.invalidateQueries({ queryKey: ARTICLE_QUERY_KEYS.articles });
+            queryClient.setQueryData(ARTICLE_QUERY_KEYS.article(updatedArticle.id), updatedArticle);
 
             const message = updatedArticle.isFavorite ? 'Added to favorites!' : 'Removed from favorites!';
 

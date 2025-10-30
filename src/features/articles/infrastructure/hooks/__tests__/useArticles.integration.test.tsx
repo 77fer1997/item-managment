@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { Provider } from 'react-redux';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { configureStore } from '@reduxjs/toolkit';
-import { useCreateArticle } from '../useArticles';
+import { useCreateArticle } from '../mutations/useArticleMutations';
 import { uiSlice } from '../../../../../shared/infrastructure/store/slices/uiSlice.js';
 import { favoritesSlice } from '../../../../../shared/infrastructure/store/slices/favoritesSlice.js';
 import { userSlice } from '../../../../../shared/infrastructure/store/slices/userSlice.js';

@@ -21,7 +21,17 @@ export default defineConfig({
       '@/components': path.resolve(__dirname, './src/shared/components'),
       '@/store': path.resolve(__dirname, './src/shared/infrastructure/store'),
       '@/utils': path.resolve(__dirname, './src/shared/utils'),
-
+    },
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          // Separar vendors principales para mejor caching
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          'state-vendor': ['@reduxjs/toolkit', 'react-redux', '@tanstack/react-query'],
+        },
+      },
     },
   },
 })

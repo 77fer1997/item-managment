@@ -59,7 +59,7 @@ const mockArticles: Article[] = [
         tags: ['health', 'lifestyle', 'wellness']
     }
 ];
-
+//Mock class
 export class MockArticleRepository implements ArticleRepository {
     private static instance: MockArticleRepository;
     private articles: Article[] = [];
@@ -91,7 +91,7 @@ export class MockArticleRepository implements ArticleRepository {
             this.saveToStorage();
         }
 
-        // Load next ID
+        // Load next ID (incremental id for the product)
         const storedNextId = LocalStorageService.load<number>(this.NEXT_ID_KEY);
         if (storedNextId) {
             this.nextId = storedNextId;

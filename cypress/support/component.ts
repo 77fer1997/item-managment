@@ -16,11 +16,17 @@
 // Import commands.js using ES2015 syntax:
 import './commands.js';
 
-// Alternatively you can use CommonJS syntax:
-// require('./commands')
+// Import Cypress React mount command
+import { mount } from '@cypress/react';
 
-// Note: cypress/react18 will be available when cypress/react is installed
-// For now, we'll skip the mount command setup
+// Add mount command to Cypress
+Cypress.Commands.add('mount', mount);
 
-// Example use:
-// cy.mount(<MyComponent />)
+// Declare the mount command for TypeScript
+declare global {
+    namespace Cypress {
+        interface Chainable {
+            mount: typeof mount;
+        }
+    }
+}

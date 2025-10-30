@@ -22,15 +22,6 @@ interface ArticleFormProps {
     loadingText?: string;
 }
 
-/**
- * ArticleForm Component - Refactored following SOLID principles
- * 
- * Single Responsibility: Orchestrates form UI components and handles form submission
- * Open/Closed: Extensible through composition of smaller components
- * Liskov Substitution: Components can be substituted with compatible implementations
- * Interface Segregation: Each component has focused, minimal interfaces
- * Dependency Inversion: Depends on service abstractions, not concrete implementations
- */
 export const ArticleForm: React.FC<ArticleFormProps> = ({
     initialData,
     onSubmit,

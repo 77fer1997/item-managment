@@ -6,10 +6,6 @@ import { useNotificationService } from '../services/useNotificationService';
 
 const articleRepository = MockArticleRepository.getInstance();
 
-/**
- * Hook for creating articles
- * Single Responsibility: Article creation only
- */
 export const useCreateArticle = () => {
     const queryClient = useQueryClient();
     const { showSuccessNotification, showErrorNotification } = useNotificationService();
@@ -17,6 +13,7 @@ export const useCreateArticle = () => {
     return useMutation({
         mutationFn: (article: CreateArticleRequest) => articleRepository.createArticle(article),
         onSuccess: (createdArticle: Article) => {
+            //refetch
             queryClient.invalidateQueries({ queryKey: ARTICLE_QUERY_KEYS.articles });
             // Also set the created article in cache for immediate access
             queryClient.setQueryData(ARTICLE_QUERY_KEYS.article(createdArticle.id), createdArticle);
@@ -28,10 +25,6 @@ export const useCreateArticle = () => {
     });
 };
 
-/**
- * Hook for updating articles
- * Single Responsibility: Article updates only
- */
 export const useUpdateArticle = () => {
     const queryClient = useQueryClient();
     const { showSuccessNotification, showErrorNotification } = useNotificationService();
@@ -49,10 +42,6 @@ export const useUpdateArticle = () => {
     });
 };
 
-/**
- * Hook for deleting articles
- * Single Responsibility: Article deletion only
- */
 export const useDeleteArticle = () => {
     const queryClient = useQueryClient();
     const { showSuccessNotification, showErrorNotification } = useNotificationService();

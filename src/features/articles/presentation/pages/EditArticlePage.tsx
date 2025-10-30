@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { useArticle, useUpdateArticle } from '../../infrastructure/hooks/useArticles';
+import { useArticleById } from '../../infrastructure/hooks';
+import { useArticleManagement } from '../../infrastructure/hooks/composites/useArticleManagement';
 import type { UpdateArticleRequest } from '../../domain/entities/Article';
 import { ArticleForm } from '../components/ArticleForm/ArticleForm';
 import { LoadingSpinner } from '../../../../shared/components/LoadingSpinner/LoadingSpinner';
@@ -12,19 +13,16 @@ export const EditArticlePage: React.FC = () => {
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
 
-    const { data: article, isLoading, error, isError } = useArticle(id!);
-    const updateArticleMutation = useUpdateArticle();
+    const { data: article, isLoading, error, isError } = useArticleById(id!);
+    const { updateArticle, updateState } = useArticleManagement();
 
-    const handleSubmit = (articleData: Omit<UpdateArticleRequest, 'id'>) => {
+    const handleSubmit = async (articleData: Omit<UpdateArticleRequest, 'id'>) => {
         if (article) {
-            updateArticleMutation.mutate(
-                { ...articleData, id: article.id },
-                {
-                    onSuccess: (updatedArticle) => {
-                        navigate(ROUTES.ARTICLES_DETAIL(updatedArticle.id));
-                    }
+            await updateArticle({ ...articleData, id: article.id }, {
+                onSuccess: (updatedArticle) => {
+                    navigate(ROUTES.ARTICLES_DETAIL(updatedArticle.id));
                 }
-            );
+            });
         }
     };
 
@@ -69,7 +67,7 @@ export const EditArticlePage: React.FC = () => {
                         tags: article.tags,
                     }}
                     onSubmit={handleSubmit}
-                    isLoading={updateArticleMutation.isPending}
+                    isLoading={updateState.isPending}
                     submitButtonText="Update Article"
                 />
             </div>

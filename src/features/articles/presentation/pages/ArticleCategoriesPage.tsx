@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
-import { useArticles } from '../../infrastructure/hooks/useArticles';
+import { useArticlesList } from '../../infrastructure/hooks';
 import { useCategories } from '../../../../features/categories/infrastructure/hooks/useCategories';
 import { ArticleCard } from '../components/ArticleCard/ArticleCard';
 import { LoadingSpinner } from '../../../../shared/components/LoadingSpinner/LoadingSpinner';
@@ -21,7 +21,7 @@ export const ArticleCategoriesPage: React.FC = () => {
         subcategory: subcategoryId || undefined,
     };
 
-    const { data, isLoading, error, isError } = useArticles(filters, 1, 20);
+    const { data, isLoading, error, isError } = useArticlesList(filters, 1, 20);
 
     if (isLoading || categoriesLoading) {
         return <LoadingSpinner message="Loading..." />;

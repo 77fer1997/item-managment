@@ -1,23 +1,16 @@
 import { useCreateArticle, useUpdateArticle, useDeleteArticle } from '../mutations/useArticleMutations';
-import { useCacheService } from '../services/useCacheService';
-import type { CreateArticleRequest, UpdateArticleRequest } from '../../../domain/entities/Article';
+import type { Article, CreateArticleRequest, UpdateArticleRequest } from '../../../domain/entities/Article';
 
 /**
- * Composite hook for article management operations
- * Single Responsibility: Coordinate CRUD operations
- * 
- * Follows Facade Pattern:
- * - Provides simplified interface for complex subsystem
- * - Hides complexity of individual mutations and cache management
+ * Facade Pattern
  */
 export const useArticleManagement = () => {
     const createMutation = useCreateArticle();
     const updateMutation = useUpdateArticle();
     const deleteMutation = useDeleteArticle();
-    const cacheService = useCacheService();
 
     // Use mutateAsync to properly handle callbacks
-    const createArticle = async (data: CreateArticleRequest, options?: { onSuccess?: (result: any) => void; onError?: (error: any) => void }) => {
+    const createArticle = async (data: CreateArticleRequest, options?: { onSuccess?: (result: Article) => void; onError?: (error: Error) => void }) => {
         try {
             const result = await createMutation.mutateAsync(data);
             if (options?.onSuccess) {
@@ -26,13 +19,13 @@ export const useArticleManagement = () => {
             return result;
         } catch (error) {
             if (options?.onError) {
-                options.onError(error);
+                options.onError(error as Error);
             }
             throw error;
         }
     };
 
-    const updateArticle = async (data: UpdateArticleRequest, options?: { onSuccess?: (result: any) => void; onError?: (error: any) => void }) => {
+    const updateArticle = async (data: UpdateArticleRequest, options?: { onSuccess?: (result: Article) => void; onError?: (error: Error) => void }) => {
         try {
             const result = await updateMutation.mutateAsync(data);
             if (options?.onSuccess) {
@@ -41,22 +34,22 @@ export const useArticleManagement = () => {
             return result;
         } catch (error) {
             if (options?.onError) {
-                options.onError(error);
+                options.onError(error as Error);
             }
             throw error;
         }
     };
 
-    const deleteArticle = async (id: string, options?: { onSuccess?: (result: any) => void; onError?: (error: any) => void }) => {
+    const deleteArticle = async (id: string, options?: { onSuccess?: () => void; onError?: (error: Error) => void }) => {
         try {
             const result = await deleteMutation.mutateAsync(id);
             if (options?.onSuccess) {
-                options.onSuccess(result);
+                options.onSuccess();
             }
             return result;
         } catch (error) {
             if (options?.onError) {
-                options.onError(error);
+                options.onError(error as Error);
             }
             throw error;
         }
@@ -75,7 +68,7 @@ export const useArticleManagement = () => {
         isLoading,
         hasError,
 
-        // Individual mutation states (for granular control)
+        // Individual mutation states
         createState: {
             isPending: createMutation.isPending,
             isError: createMutation.isError,
@@ -92,7 +85,6 @@ export const useArticleManagement = () => {
             error: deleteMutation.error,
         },
 
-        // Cache utilities
-        cacheService,
+
     };
 };

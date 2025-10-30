@@ -4,10 +4,6 @@ import { addNotification } from '@/shared/infrastructure/store/slices/uiSlice';
 /**
  * Service hook for managing notifications
  * Single Responsibility: Notification management only
- * 
- * Follows Interface Segregation Principle:
- * - Only exposes notification-related methods
- * - Clients don't depend on methods they don't use
  */
 export const useNotificationService = () => {
     const dispatch = useAppDispatch();

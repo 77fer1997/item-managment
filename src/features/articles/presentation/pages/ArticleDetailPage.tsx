@@ -1,7 +1,8 @@
 import React from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { useArticleById, useDeleteArticle } from '@/features/articles/infrastructure/hooks';
+import { useArticleById } from '@/features/articles/infrastructure/hooks';
 import { useArticleInteractions } from '@/features/articles/infrastructure/hooks/composites/useArticleInteractions';
+import { useArticleManagement } from '@/features/articles/infrastructure/hooks/composites/useArticleManagement';
 import { StarRating } from '@/features/articles/presentation/components/StarRating/StarRating';
 import { LoadingSpinner } from '@/shared/components/LoadingSpinner/LoadingSpinner';
 import { ErrorMessage } from '@/shared/components/ErrorMessage/ErrorMessage';
@@ -16,7 +17,7 @@ export const ArticleDetailPage: React.FC = () => {
 
     const { data: article, isLoading, error, isError } = useArticleById(id!);
     const interactions = useArticleInteractions(id!);
-    const deleteArticleMutation = useDeleteArticle();
+    const { deleteArticle, deleteState } = useArticleManagement();
 
     const handleRating = (rating: number) => {
         interactions.rateArticle(rating);
@@ -26,9 +27,9 @@ export const ArticleDetailPage: React.FC = () => {
         interactions.toggleFavorite();
     };
 
-    const handleDelete = () => {
+    const handleDelete = async () => {
         if (article && window.confirm('Are you sure you want to delete this article?')) {
-            deleteArticleMutation.mutate(article.id, {
+            await deleteArticle(article.id, {
                 onSuccess: () => {
                     navigate(ROUTES.ARTICLES);
                 }
@@ -65,7 +66,7 @@ export const ArticleDetailPage: React.FC = () => {
                     <button
                         className="article-action-btn delete-btn"
                         onClick={handleDelete}
-                        disabled={deleteArticleMutation.isPending}
+                        disabled={deleteState.isPending}
                         data-testid="delete-article-button"
                     >
                         🗑️ Delete

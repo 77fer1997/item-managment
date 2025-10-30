@@ -19,7 +19,7 @@ export const useArticlesList = (filters: ArticleFilters = {}, page: number = 1, 
     return useQuery({
         queryKey: ARTICLE_QUERY_KEYS.articlesList(filters, page, limit),
         queryFn: () => articleRepository.getArticles(filters, page, limit),
-        staleTime: 2 * 60 * 1000, // 2 minutes
+        staleTime: 2 * 60 * 1000, // 2 minutes to refetch
     });
 };
 
